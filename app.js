@@ -1305,7 +1305,7 @@ function renderPhase5() {
   `;
 }
 
-function documentHtml() {
+function documentHtml(standalone = true) {
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -1333,7 +1333,7 @@ function documentHtml() {
       <h1>Cognitive Architecture Document</h1>
       <p>Generated ${escapeHtml(new Date().toLocaleString())} with The Discovery Journal</p>
       ${reportSections()}
-      <div class="controls"><button onclick="window.print()">Print / Save as PDF</button></div>
+      <div class="controls"><button${standalone ? ' onclick="window.print()"' : ""}>Print / Save as PDF</button></div>
     </main>
   </body>
 </html>`;
@@ -1343,8 +1343,9 @@ function openPrint() {
   const win = window.open("", "_blank");
   if (!win) return;
   win.document.open();
-  win.document.write(documentHtml());
+  win.document.write(documentHtml(false));
   win.document.close();
+  win.document.querySelector(".controls button").addEventListener("click", () => win.print());
 }
 
 function download(name, content, type) {
